@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FICDE - Auxiliar de Enfermería Módulo 1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --azul-oscuro: #1f2121;
+            --azul-marino: #134252;
+            --blanco: #ffffff;
+            --naranja: #e68161;
+            --naranja-oscuro: #a84d2f;
+            --gris-claro: #f5f5f5;
+            --gris-borde: #d1d5db;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--gris-claro);
+            color: var(--azul-oscuro);
+            line-height: 1.6;
+        }
+
+        /* Header con Logo */
+        .header {
+            background: linear-gradient(135deg, var(--azul-marino) 0%, var(--azul-oscuro) 100%);
+            color: var(--blanco);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 15px 30px;
+            border-radius: 12px;
+        }
+
+        .logo-text {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--blanco);
+            letter-spacing: 2px;
+            margin: 0;
+        }
+
+        .header-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        /* Navegación de unidades */
+        .nav-unidades {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .btn-unidad {
+            padding: 12px 16px;
+            border: 2px solid var(--gris-borde);
+            background: var(--blanco);
+            color: var(--azul-oscuro);
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95em;
+        }
+
+        .btn-unidad:hover {
+            background: var(--gris-claro);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(19, 66, 82, 0.15);
+        }
+
+        .btn-unidad.activo {
+            background: var(--azul-marino);
+            color: var(--blanco);
+            border-color: var(--azul-marino);
+        }
+
+        /* Contenido de unidades */
+        .contenido-unidad {
+            display: none;
+        }
+
+        .contenido-unidad.activo {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Tipo de ejercicio */
+        .ejercicio-tabs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            padding: 10px 14px;
+            background: var(--blanco);
+            border: 2px solid var(--gris-borde);
+            color: var(--azul-oscuro);
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .tab-btn:hover {
+            background: var(--gris-claro);
+        }
+
+        .tab-btn.activo {
+            background: var(--naranja);
+            color: var(--blanco);
+            border-color: var(--naranja);
+        }
+
+        /* Contenedor de ejercicios */
+        .ejercicio-container {
+            background: var(--blanco);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .ejercicio-titulo {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--azul-marino);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icono-ejercicio {
+            font-size: 1.5em;
+        }
+
+        /* Pregunta */
+        .pregunta {
+            background: #f9f9f9;
+            padding: 15px;
+            border-left: 4px solid var(--naranja);
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .pregunta-texto {
+            font-weight: 600;
+            color: var(--azul-oscuro);
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+        /* Opciones y respuestas */
+        .opciones {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .opcion, .verdadero-falso {
+            padding: 12px 15px;
+            border: 2px solid var(--gris-borde);
+            background: var(--blanco);
+            color: var(--azul-oscuro);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95em;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        .opcion:hover:not(:disabled), .verdadero-falso:hover:not(:disabled) {
+            background: var(--gris-claro);
+            transform: translateX(4px);
+        }
+
+        .opcion:disabled, .verdadero-falso:disabled {
+            cursor: not-allowed;
+        }
+
+        .opcion.seleccionada {
+            background: var(--naranja);
+            color: var(--blanco);
+            border-color: var(--naranja);
+        }
+
+        .opcion.correcta {
+            background: #10b981;
+            color: var(--blanco);
+            border-color: #10b981;
+        }
+
+        .opcion.incorrecta {
+            background: #ef4444;
+            color: var(--blanco);
+            border-color: #ef4444;
+        }
+
+        /* (Opcional extra; ya no es imprescindible porque VF también usa .opcion) */
+        .verdadero-falso.correcta {
+            background: #10b981;
+            color: #ffffff;
+            border-color: #10b981;
+        }
+
+        .verdadero-falso.incorrecta {
+            background: #ef4444;
+            color: #ffffff;
+            border-color: #ef4444;
+        }
+
+        /* Respuesta y explicación */
+        .respuesta-info {
+            background: #f0f9ff;
+            border-left: 4px solid #0284c7;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .respuesta-info.mostrar {
+            display: block;
+        }
+
+        .respuesta-info h4 {
+            color: #0284c7;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        .respuesta-info p {
+            color: var(--azul-oscuro);
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        /* Botones de control */
+        .botones-ejercicio {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95em;
+        }
+
+        .btn-primario {
+            background: var(--naranja);
+            color: var(--blanco);
+        }
+
+        .btn-primario:hover:not(:disabled) {
+            background: var(--naranja-oscuro);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(230, 129, 97, 0.3);
+        }
+
+        .btn-primario:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-secundario {
+            background: var(--gris-claro);
+            color: var(--azul-oscuro);
+            border: 2px solid var(--gris-borde);
+        }
+
+        .btn-secundario:hover {
+            background: var(--blanco);
+        }
+
+        /* Contador y progreso */
+        .contador {
+            background: var(--azul-marino);
+            color: var(--blanco);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .puntuacion {
+            background: #10b981;
+            color: var(--blanco);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.2em;
+            font-weight: 700;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .logo-text {
+                font-size: 1.8em;
+            }
+
+            .header-title {
+                font-size: 1em;
+            }
+
+            .container {
+                padding: 15px;
+                margin: 15px auto;
+            }
+
+            .nav-unidades {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .ejercicio-tabs {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .ejercicio-container {
+                padding: 15px;
+            }
+
+            .btn-unidad, .tab-btn {
+                font-size: 0.85em;
+                padding: 10px 12px;
+            }
+
+            .botones-ejercicio {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* Estados especiales */
+        .estado-inicio {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--azul-oscuro);
+        }
+
+        .estado-inicio h2 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: var(--azul-marino);
+        }
+
+        .estado-inicio p {
+            font-size: 1.05em;
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--naranja);
+            color: var(--blanco);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div>
+                <div class="logo-text">FICDE</div>
+                <div class="header-title">Auxiliar de Enfermería - Módulo 1</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor principal -->
+    <div class="container">
+        <!-- Navegación de unidades -->
+        <div class="nav-unidades">
+            <button class="btn-unidad activo" data-unidad="0">
+                🏥 Unidad 1: La Salud
+            </button>
+            <button class="btn-unidad" data-unidad="1">
+                ❤️ Unidad 2: Necesidades Básicas
+            </button>
+            <button class="btn-unidad" data-unidad="2">
+                👨‍⚕️ Unidad 3: Rol del Auxiliar
+            </button>
+            <button class="btn-unidad" data-unidad="3">
+                💬 Unidad 4: Comunicación
+            </button>
+            <button class="btn-unidad" data-unidad="4">
+                🛏️ Unidad 5: Unidad del Paciente
+            </button>
+        </div>
+
+        <!-- Contenidos por unidad -->
+        <div id="unidades-contenido"></div>
+    </div>
+
+    <script>
+        // Base de datos de ejercicios basada en el manual
+        const unidadesData = [
+            {
+                nombre: "Unidad 1: La Salud",
+                icono: "🏥",
+                ejercicios: {
+                    multipleChoice: [
+                        {
+                            pregunta: "¿Cuál es la definición de salud según el contenido del módulo?",
+                            opciones: [
+                                "La ausencia de enfermedad",
+                                "El logro del más alto nivel de bienestar físico, mental y social",
+                                "Solo el bienestar físico del individuo",
+                                "La capacidad de trabajar sin cansancio"
+                            ],
+                            respuesta: 1,
+                            explicacion: "La salud es un concepto múltiple que engloba el bienestar físico, mental y social, con la capacidad de funcionamiento que permitan los factores sociales."
+                        },
+                        {
+                            pregunta: "¿Qué es la salud holística?",
+                            opciones: [
+                                "Una enfermedad crónica",
+                                "Un concepto que ve al ser humano como un todo integrado en sus dimensiones físicas, mentales, sociales, emocionales y espirituales",
+                                "Un tipo de medicina alternativa",
+                                "Un protocolo hospitalario"
+                            ],
+                            respuesta: 1,
+                            explicacion: "La salud holística considera al ser humano como una unidad completa, contemplando todas sus dimensiones de manera interdependiente e integrada."
+                        },
+                        {
+                            pregunta: "¿Cuáles son los cuatro determinantes de la salud según Lalonde?",
+                            opciones: [
+                                "Médicos, enfermeros, pacientes y hospitales",
+                                "Biología humana, ambiente, estilos de vida y sistema de asistencia sanitaria",
+                                "Medicinas, dieta, ejercicio y descanso",
+                                "Edad, sexo, raza y religión"
+                            ],
+                            respuesta: 1,
+                            explicacion: "El modelo de Lalonde establece cuatro grupos principales de factores que determinan la salud: biología humana, ambiente, estilos y hábitos de vida, y sistema de asistencia sanitaria."
+                        },
+                        {
+                            pregunta: "¿Cuál es el objetivo principal de la prevención primaria?",
+                            opciones: [
+                                "Detectar la enfermedad tempranamente",
+                                "Evitar que la población corra el riesgo de enfermar mediante promoción de la salud",
+                                "Rehabilitar a los pacientes con discapacidad",
+                                "Administrar medicamentos"
+                            ],
+                            respuesta: 1,
+                            explicacion: "La prevención primaria está dirigida a evitar que la población corra el riesgo de enfermar, promoviendo hábitos saludables mediante educación sanitaria."
+                        }
+                    ],
+                    verdaderoFalso: [
+                        {
+                            pregunta: "La enfermedad siempre tiene una única causa determinada",
+                            respuesta: false,
+                            explicacion: "Las enfermedades responden a multicausalidad, es decir, resultan de la interacción de múltiples factores entre el agente, el huésped y el ambiente."
+                        },
+                        {
+                            pregunta: "El tabaquismo es un factor que perjudica la salud desde una perspectiva preventiva",
+                            respuesta: true,
+                            explicacion: "El tabaquismo es uno de los hábitos sociales que perjudica la salud y es considerado un factor importante en la prevención."
+                        },
+                        {
+                            pregunta: "La salud óptima significa que todas las personas logran la perfección en todos los aspectos",
+                            respuesta: false,
+                            explicacion: "La salud óptima reconoce que cada individuo tiene su propio nivel óptimo de funcionamiento alcanzable, sin necesidad de perfección absoluta."
+                        },
+                        {
+                            pregunta: "El derecho a la salud incluye disponibilidad, accesibilidad, aceptabilidad y calidad",
+                            respuesta: true,
+                            explicacion: "El derecho a la salud comprende estos cuatro elementos esenciales para garantizar que todas las personas accedan a servicios de salud adecuados."
+                        }
+                    ],
+                    adivinanza: [
+                        {
+                            pregunta: "Tengo cuatro elementos clave: biología, ambiente, estilos de vida y sistema sanitario. ¿Qué determino?",
+                            opciones: ["La enfermedad", "Los determinantes de la salud", "El ciclo de vida", "Los síntomas"],
+                            respuesta: 1,
+                            explicacion: "Estos son los cuatro determinantes de la salud identificados por Lalonde que influyen en el nivel de salud de una comunidad."
+                        },
+                        {
+                            pregunta: "Soy un proceso porque reflejo la lucha permanente del hombre frente a influencias que tienden a perturbar el equilibrio. ¿Qué soy?",
+                            opciones: ["Un síntoma", "El proceso de salud-enfermedad", "Un signo vital", "Un diagnóstico"],
+                            respuesta: 1,
+                            explicacion: "El proceso de salud-enfermedad es dinámico y refleja la interacción constante entre el individuo y su entorno."
+                        }
+                    ]
+                }
+            },
+            {
+                nombre: "Unidad 2: Necesidades Básicas",
+                icono: "❤️",
+                ejercicios: {
+                    multipleChoice: [
+                        {
+                            pregunta: "¿Quién desarrolló la teoría de la jerarquía de necesidades?",
+                            opciones: [
+                                "Florence Nightingale",
+                                "Abraham Maslow",
+                                "Virginia Henderson",
+                                "Sor Callista Roy"
+                            ],
+                            respuesta: 1,
+                            explicacion: "Abraham Maslow, psicólogo humanista estadounidense, propuso en 1943 la teoría de las necesidades humanas organizadas en cinco niveles jerárquicos."
+                        },
+                        {
+                            pregunta: "¿Cuáles son los cinco niveles de la pirámide de Maslow en orden ascendente?",
+                            opciones: [
+                                "Afiliación, fisiología, seguridad, reconocimiento, autorrealización",
+                                "Fisiología, seguridad, afiliación, reconocimiento, autorrealización",
+                                "Seguridad, fisiología, afiliación, autorrealización, reconocimiento",
+                                "Autorrealización, reconocimiento, afiliación, seguridad, fisiología"
+                            ],
+                            respuesta: 1,
+                            explicacion: "La pirámide de Maslow presenta cinco niveles: necesidades fisiológicas, de seguridad, de afiliación, de reconocimiento y de autorrealización."
+                        },
+                        {
+                            pregunta: "¿Cuál de las siguientes es una necesidad fisiológica fundamental?",
+                            opciones: [
+                                "El reconocimiento social",
+                                "La respiración y alimentación",
+                                "La amistad y afiliación",
+                                "La estima personal"
+                            ],
+                            respuesta: 1,
+                            explicacion: "Las necesidades fisiológicas incluyen respiración, alimentación, descanso, sexo y homeostasis, siendo las más básicas para la supervivencia."
+                        },
+                        {
+                            pregunta: "¿Cuál es una característica importante de la teoría de Maslow?",
+                            opciones: [
+                                "Las necesidades superiores surgen antes que las básicas",
+                                "Solo las necesidades no satisfechas influyen en el comportamiento",
+                                "Todas las personas sienten necesidad de autorrealización",
+                                "Las necesidades son iguales para todas las culturas sin variación"
+                            ],
+                            respuesta: 1,
+                            explicacion: "Según Maslow, solo las necesidades no satisfechas influyen en el comportamiento, mientras que las necesidades satisfechas no generan comportamiento alguno."
+                        }
+                    ],
+                    verdaderoFalso: [
+                        {
+                            pregunta: "Las necesidades son comunes a todos los seres humanos, aunque se modifiquen según la cultura",
+                            respuesta: true,
+                            explicacion: "Aunque existen necesidades básicas comunes, la forma en que se satisfacen y su importancia varía según la cultura de cada persona."
+                        },
+                        {
+                            pregunta: "Las necesidades básicas requieren un ciclo motivador muy largo para ser satisfechas",
+                            respuesta: false,
+                            explicacion: "Las necesidades básicas requieren un ciclo motivador relativamente corto, mientras que las necesidades superiores necesitan ciclos más largos."
+                        },
+                        {
+                            pregunta: "La satisfacción de cada necesidad determina el desarrollo de la personalidad del sujeto",
+                            respuesta: true,
+                            explicacion: "La satisfacción de las necesidades es fundamental para el desarrollo adecuado de la personalidad del individuo."
+                        }
+                    ],
+                    adivinanza: [
+                        {
+                            pregunta: "Tengo cinco niveles y represento la motivación humana. ¿Quién propuso mi teoría?",
+                            opciones: ["Enfermero", "Médico", "Psicólogo humanista", "Sociólogo"],
+                            respuesta: 2,
+                            explicacion: "Abraham Maslow, un destacado psicólogo humanista, propuso la teoría de la jerarquía de necesidades humanas."
+                        }
+                    ]
+                }
+            },
+            {
+                nombre: "Unidad 3: Rol del Auxiliar",
+                icono: "👨‍⚕️",
+                ejercicios: {
+                    multipleChoice: [
+                        {
+                            pregunta: "¿Cuál es la competencia general del Auxiliar de Enfermería?",
+                            opciones: [
+                                "Prescribir medicamentos",
+                                "Proporcionar cuidados auxiliares al paciente bajo supervisión",
+                                "Tomar decisiones diagnósticas",
+                                "Realizar cirugías"
+                            ],
+                            respuesta: 1,
+                            explicacion: "La competencia general es proporcionar cuidados auxiliares al paciente y actuar sobre las condiciones sanitarias de su entorno como miembro del equipo de enfermería."
+                        },
+                        {
+                            pregunta: "¿Cuál es una función DEPENDIENTE del Auxiliar de Enfermería?",
+                            opciones: [
+                                "Valorar el estado del paciente independientemente",
+                                "Administrar medicación bajo supervisión del médico",
+                                "Crear planes de atención sin indicación",
+                                "Hacer diagnósticos de enfermería"
+                            ],
+                            respuesta: 1,
+                            explicacion: "Las funciones dependientes son aquellas que el Auxiliar realiza bajo la dirección o supervisión de otro profesional de salud, como administrar medicamentos prescritos."
+                        },
+                        {
+                            pregunta: "¿Cuáles son las Seis C del cuidado en enfermería?",
+                            opciones: [
+                                "Competencia, Compasión, Confianza, Conciencia, Compromiso, Comportamiento",
+                                "Calidad, Cuidado, Cohesión, Claridad, Comunicación, Control",
+                                "Científico, Cultural, Clínico, Conceptual, Contextual, Conductual",
+                                "Conocimiento, Capacidad, Constancia, Credibilidad, Calidez, Cordialidad"
+                            ],
+                            respuesta: 0,
+                            explicacion: "Las seis C del cuidado en enfermería son: Competencia, Compasión, Confianza, Conciencia, Compromiso y Comportamiento, que definen la esencia del cuidado profesional."
+                        },
+                        {
+                            pregunta: "¿Qué es un límite profesional en enfermería?",
+                            opciones: [
+                                "Una restricción del trabajo",
+                                "Una norma que define el alcance de responsabilidades y conductas profesionales apropiadas",
+                                "Un castigo disciplinario",
+                                "Una limitación de horas de trabajo"
+                            ],
+                            respuesta: 1,
+                            explicacion: "Los límites profesionales definen el alcance de las responsabilidades, las funciones y las conductas apropadas que evitan violaciones éticas."
+                        }
+                    ],
+                    verdaderoFalso: [
+                        {
+                            pregunta: "El Auxiliar de Enfermería puede tomar decisiones diagnósticas de manera independiente",
+                            respuesta: false,
+                            explicacion: "El diagnóstico es responsabilidad del médico o enfermero profesional. El Auxiliar actúa bajo su supervisión o dirección."
+                        },
+                        {
+                            pregunta: "La violación de límites profesionales incluye mantener secretos con el paciente",
+                            respuesta: true,
+                            explicacion: "Mantener secretos con el paciente es considerado una violación de los límites profesionales, como lo es la mala conducta sexual."
+                        },
+                        {
+                            pregunta: "El Auxiliar debe guardar confidencialidad de la información del paciente",
+                            respuesta: true,
+                            explicacion: "Guardar confidencialidad es una responsabilidad ética fundamental del Auxiliar de Enfermería, protegiendo la privacidad del paciente."
+                        }
+                    ],
+                    adivinanza: [
+                        {
+                            pregunta: "Proporciono cuidados auxiliares bajo supervisión de otro profesional. ¿Cuál es mi rol?",
+                            opciones: ["Médico", "Enfermero Profesional", "Auxiliar de Enfermería", "Técnico de laboratorio"],
+                            respuesta: 2,
+                            explicacion: "El Auxiliar de Enfermería proporciona cuidados auxiliares, trabaja bajo supervisión y es miembro integral del equipo de salud."
+                        }
+                    ]
+                }
+            },
+            {
+                nombre: "Unidad 4: Comunicación",
+                icono: "💬",
+                ejercicios: {
+                    multipleChoice: [
+                        {
+                            pregunta: "¿Cuál es la diferencia principal entre comunicación social y comunicación terapéutica?",
+                            opciones: [
+                                "La social es más formal",
+                                "En la terapéutica la responsabilidad principal es del profesional de salud",
+                                "No hay diferencia significativa",
+                                "La terapéutica no usa palabras"
+                            ],
+                            respuesta: 1,
+                            explicacion: "En la comunicación terapéutica, la responsabilidad principal corresponde al profesional, mientras que en la social es compartida."
+                        },
+                        {
+                            pregunta: "¿Cuál es una barrera importante en la comunicación en el contexto sanitario?",
+                            opciones: [
+                                "Hablar en tono moderado",
+                                "Las diferencias culturales que dan significados diferentes a los mensajes",
+                                "Mirar al paciente a los ojos",
+                                "Hacer preguntas abiertas"
+                            ],
+                            respuesta: 1,
+                            explicacion: "Las diferencias culturales pueden causar que las personas interpreten los mensajes de manera diferente, siendo una barrera importante."
+                        },
+                        {
+                            pregunta: "¿Qué es la empatía en la relación enfermero-paciente?",
+                            opciones: [
+                                "Sentir lo mismo que el paciente",
+                                "Ignorar los sentimientos del paciente",
+                                "La capacidad de reconocer y asumir la perspectiva del otro, poniéndose en su lugar",
+                                "Ser amable pero distante"
+                            ],
+                            respuesta: 2,
+                            explicacion: "La empatía es la capacidad de reconocer las emociones del otro, asumir su perspectiva y ponerse en su lugar, siendo el centro de la relación terapéutica."
+                        },
+                        {
+                            pregunta: "¿Cuál es un consejo para una comunicación eficaz en enfermería?",
+                            opciones: [
+                                "Hablar rápidamente para ahorrar tiempo",
+                                "Evitar el contacto visual",
+                                "Ser breve, conciso y evitar lenguaje técnico innecesario",
+                                "Cambiar frecuentemente de tema"
+                            ],
+                            respuesta: 2,
+                            explicacion: "Una comunicación eficaz requiere ser breve y conciso, evitar lenguaje técnico incomprensible y mantener claridad en el mensaje."
+                        }
+                    ],
+                    verdaderoFalso: [
+                        {
+                            pregunta: "Los mensajes no verbales son siempre controlados conscientemente",
+                            respuesta: false,
+                            explicacion: "Los mensajes no verbales suelen ser involuntarios y difíciles de controlar, por lo que reflejan fielmente los sentimientos reales."
+                        },
+                        {
+                            pregunta: "Responder con 'No se preocupe' a un paciente es una técnica efectiva de comunicación",
+                            respuesta: false,
+                            explicacion: "Estas respuestas automáticas hacen que el paciente sienta que sus sentimientos, miedos y preocupaciones no se toman en cuenta."
+                        },
+                        {
+                            pregunta: "La distancia física entre el paciente y el profesional puede afectar la comunicación",
+                            respuesta: true,
+                            explicacion: "La distancia debe ser adecuada: entre 0,45 cm y 1,20 m según la naturaleza de la comunicación, ni muy lejana ni invasiva."
+                        }
+                    ],
+                    adivinanza: [
+                        {
+                            pregunta: "Soy una barrera que ocurre cuando alguien no puede hablar ni leer. ¿Qué hago?",
+                            opciones: ["Comunico en silencio", "Formulo preguntas que se contesten con sí o no", "Ignoro la comunicación", "Escribo textos largos"],
+                            respuesta: 1,
+                            explicacion: "En estos casos se formulan preguntas que se contesten con sí o no, permitiendo al paciente asentir o negar con la cabeza u otros gestos."
+                        }
+                    ]
+                }
+            },
+            {
+                nombre: "Unidad 5: Unidad del Paciente",
+                icono: "🛏️",
+                ejercicios: {
+                    multipleChoice: [
+                        {
+                            pregunta: "¿Qué es la unidad del paciente en un hospital?",
+                            opciones: [
+                                "El área de emergencias",
+                                "El conjunto formado por el espacio de la habitación, mobiliario y material que utiliza el paciente",
+                                "La sala de operaciones",
+                                "El consultorio del médico"
+                            ],
+                            respuesta: 1,
+                            explicacion: "La unidad del paciente es el espacio total que comprende la habitación, su mobiliario y todos los materiales que el paciente utiliza durante su estancia."
+                        },
+                        {
+                            pregunta: "¿Cuál es la temperatura ambiental recomendada para una habitación hospitalaria?",
+                            opciones: [
+                                "15-18°C",
+                                "20-22°C",
+                                "25-28°C",
+                                "30-32°C"
+                            ],
+                            respuesta: 1,
+                            explicacion: "La temperatura ambiental debe ser agradable, entre 20-22°C, para favorecer el confort y la recuperación del paciente."
+                        },
+                        {
+                            pregunta: "¿Cuánto tiempo se recomienda para ventilar una habitación hospitalaria?",
+                            opciones: [
+                                "2-3 minutos",
+                                "10-15 minutos",
+                                "30-45 minutos",
+                                "Más de una hora"
+                            ],
+                            respuesta: 1,
+                            explicacion: "Para renovar el aire de la habitación es suficiente con abrir la ventana durante 10-15 minutos, preferiblemente sin corrientes directas."
+                        },
+                        {
+                            pregunta: "¿Qué objetivo tiene el biombo en una unidad de paciente?",
+                            opciones: [
+                                "Impedir la ventilación",
+                                "Decorar la habitación",
+                                "Mantener y preservar la intimidad del paciente",
+                                "Mantener la temperatura"
+                            ],
+                            respuesta: 2,
+                            explicacion: "El biombo se emplea para separar una cama de otra dentro de la misma habitación, manteniendo la privacidad e intimidad de los pacientes."
+                        }
+                    ],
+                    verdaderoFalso: [
+                        {
+                            pregunta: "El máximo de camas por habitación debe ser superior a cuatro para optimizar espacio",
+                            respuesta: false,
+                            explicacion: "El número máximo de camas por habitación no debe exceder cuatro, para garantizar confort, higiene y atención adecuada."
+                        },
+                        {
+                            pregunta: "La limpieza de la habitación del paciente es importante para prevenir infecciones",
+                            respuesta: true,
+                            explicacion: "La acumulación de desechos es fuente de infección, por lo que la limpieza diaria es esencial para prevenir infecciones hospitalarias."
+                        },
+                        {
+                            pregunta: "La cama debe colocarse bajo la ventana para mejor iluminación natural",
+                            respuesta: false,
+                            explicacion: "La cama debe colocarse con el cabecero contra la pared, pero NO bajo la ventana ni cerca de la puerta para evitar corrientes y facilitar acceso."
+                        },
+                        {
+                            pregunta: "Antes de hacer la cama se debe verificar que esté vacia y sin paciente",
+                            respuesta: true,
+                            explicacion: "Es protocolo esencial verificar que la cama está desocupada antes de iniciar el procedimiento de arreglo."
+                        }
+                    ],
+                    adivinanza: [
+                        {
+                            pregunta: "Soy un mueble que permite ajustar altura y apoyo durante la comida. ¿Qué soy?",
+                            opciones: ["La cama", "El silón", "La mesa de cama", "El armario"],
+                            respuesta: 2,
+                            explicacion: "La mesa de cama es móvil, permite regular su altura y adaptarse al paciente para que coma con mayor comodidad semiincorporado."
+                        }
+                    ]
+                }
+            }
+        ];
+
+        // Variables globales
+        let unidadActual = 0;
+        let tipoEjercicioActual = "multipleChoice";
+        let indiceEjercicio = 0;
+        let respuestasUsuario = [];
+        let puntuacion = 0;
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            renderizarUnidades();
+            renderizarEjercicio();
+
+            // Event listeners para botones de unidad
+            document.querySelectorAll('.btn-unidad').forEach((btn, index) => {
+                btn.addEventListener('click', function() {
+                    cambiarUnidad(index);
+                });
+            });
+        });
+
+        function renderizarUnidades() {
+            const contenedor = document.getElementById('unidades-contenido');
+            contenedor.innerHTML = '';
+
+            unidadesData.forEach((unidad, idx) => {
+                const div = document.createElement('div');
+                div.className = `contenido-unidad ${idx === unidadActual ? 'activo' : ''}`;
+                div.id = `unidad-${idx}`;
+                div.innerHTML = `
+                    <div class="ejercicio-tabs">
+                        <button class="tab-btn ${tipoEjercicioActual === 'multipleChoice' ? 'activo' : ''}" data-tipo="multipleChoice">
+                            ✓ Múltiple Opción
+                        </button>
+                        <button class="tab-btn ${tipoEjercicioActual === 'verdaderoFalso' ? 'activo' : ''}" data-tipo="verdaderoFalso">
+                            ✓ Verdadero/Falso
+                        </button>
+                        <button class="tab-btn ${tipoEjercicioActual === 'adivinanza' ? 'activo' : ''}" data-tipo="adivinanza">
+                            🎯 Adivinanza
+                        </button>
+                    </div>
+                    <div id="ejercicios-${idx}"></div>
+                `;
+                contenedor.appendChild(div);
+            });
+
+            // Event listeners para tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    cambiarTipoEjercicio(this.getAttribute('data-tipo'));
+                });
+            });
+        }
+
+        function renderizarEjercicio() {
+            const unidad = unidadesData[unidadActual];
+            const ejercicios = unidad.ejercicios[tipoEjercicioActual] || [];
+
+            if (ejercicios.length === 0) return;
+
+            const ejercicio = ejercicios[indiceEjercicio];
+            const contenedor = document.getElementById(`ejercicios-${unidadActual}`);
+
+            let html = `
+                <div class="contador">
+                    Pregunta ${indiceEjercicio + 1} de ${ejercicios.length}
+                </div>
+
+                <div class="ejercicio-container">
+                    <div class="ejercicio-titulo">
+                        ${tipoEjercicioActual === 'multipleChoice' ? '✓' : tipoEjercicioActual === 'verdaderoFalso' ? '⚖️' : '🎯'}
+                        ${unidad.nombre}
+                    </div>
+
+                    <div class="pregunta">
+                        <div class="pregunta-texto">${ejercicio.pregunta}</div>
+                        <div class="opciones" id="opciones-${indiceEjercicio}">
+            `;
+
+            if (tipoEjercicioActual === 'multipleChoice') {
+                ejercicio.opciones.forEach((opcion, idx) => {
+                    html += `
+                        <button class="opcion" data-idx="${idx}">
+                            ${String.fromCharCode(65 + idx)}) ${opcion}
+                        </button>
+                    `;
+                });
+            } else if (tipoEjercicioActual === 'verdaderoFalso') {
+                html += `
+                    <!-- Acá va tu mejora: VF también lleva clase .opcion -->
+                    <button class="verdadero-falso opcion" data-idx="true">
+                        ✓ Verdadero
+                    </button>
+                    <button class="verdadero-falso opcion" data-idx="false">
+                        ✗ Falso
+                    </button>
+                `;
+            } else if (tipoEjercicioActual === 'adivinanza') {
+                ejercicio.opciones.forEach((opcion, idx) => {
+                    html += `
+                        <button class="opcion" data-idx="${idx}">
+                            ${String.fromCharCode(65 + idx)}) ${opcion}
+                        </button>
+                    `;
+                });
+            }
+
+            html += `
+                        </div>
+                    </div>
+
+                    <div class="respuesta-info" id="respuesta-info">
+                        <h4>💡 Explicación:</h4>
+                        <p id="texto-explicacion"></p>
+                    </div>
+
+                    <div class="botones-ejercicio">
+                        <button class="btn btn-primario" id="btn-verificar">
+                            Verificar Respuesta
+                        </button>
+                        <button class="btn btn-secundario" id="btn-siguiente" style="display:none;">
+                            Siguiente Pregunta
+                        </button>
+                        <button class="btn btn-secundario" id="btn-reiniciar">
+                            Reiniciar Ejercicio
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            contenedor.innerHTML = html;
+
+            // Event listeners para opciones
+            document.querySelectorAll('.opcion, .verdadero-falso').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (!this.disabled) {
+                        seleccionarOpcion(this.getAttribute('data-idx'));
+                    }
+                });
+            });
+
+            // Event listeners para botones
+            document.getElementById('btn-verificar').addEventListener('click', verificarRespuesta);
+            document.getElementById('btn-siguiente').addEventListener('click', siguientePregunta);
+            document.getElementById('btn-reiniciar').addEventListener('click', reiniciarEjercicio);
+        }
+
+        function seleccionarOpcion(indice) {
+            const botonesActuales = document.querySelectorAll('.opcion, .verdadero-falso');
+            
+            botonesActuales.forEach(btn => {
+                btn.classList.remove('seleccionada');
+            });
+
+            botonesActuales.forEach((btn) => {
+                if (btn.getAttribute('data-idx') == indice) {
+                    btn.classList.add('seleccionada');
+                }
+            });
+            
+            respuestasUsuario[indiceEjercicio] = indice;
+        }
+
+        // Versión corregida de verificarRespuesta
+        function verificarRespuesta() {
+            const unidad = unidadesData[unidadActual];
+            const ejercicio = unidad.ejercicios[tipoEjercicioActual][indiceEjercicio];
+            const respuestaUsuario = respuestasUsuario[indiceEjercicio];
+
+            if (respuestaUsuario === undefined) {
+                alert('Por favor selecciona una opción antes de verificar');
+                return;
+            }
+
+            // Unificamos todo a string ("true"/"false" o "0","1","2"...)
+            const respuestaCorrecta = String(ejercicio.respuesta);
+
+            const opciones = document.querySelectorAll('.opcion, .verdadero-falso');
+
+            opciones.forEach(opcion => {
+                opcion.disabled = true;
+                opcion.style.cursor = 'not-allowed';
+
+                const idx = opcion.getAttribute('data-idx');
+
+                if (idx === respuestaCorrecta) {
+                    opcion.classList.add('correcta');
+                } else if (idx === String(respuestaUsuario)) {
+                    opcion.classList.add('incorrecta');
+                }
+            });
+
+            document.getElementById('texto-explicacion').textContent = ejercicio.explicacion;
+            document.getElementById('respuesta-info').classList.add('mostrar');
+
+            if (String(respuestaUsuario) === respuestaCorrecta) {
+                puntuacion += 10;
+            }
+
+            document.getElementById('btn-verificar').style.display = 'none';
+            document.getElementById('btn-siguiente').style.display = 'inline-block';
+        }
+
+        function siguientePregunta() {
+            const unidad = unidadesData[unidadActual];
+            const totalPreguntas = unidad.ejercicios[tipoEjercicioActual].length;
+
+            if (indiceEjercicio < totalPreguntas - 1) {
+                indiceEjercicio++;
+                renderizarEjercicio();
+            } else {
+                mostrarResultados();
+            }
+        }
+
+        function mostrarResultados() {
+            const unidad = unidadesData[unidadActual];
+            const totalPreguntas = unidad.ejercicios[tipoEjercicioActual].length;
+            const porcentaje = Math.round((puntuacion / (totalPreguntas * 10)) * 100);
+
+            const contenedor = document.getElementById(`ejercicios-${unidadActual}`);
+            contenedor.innerHTML = `
+                <div class="puntuacion">
+                    🎉 ¡Has completado el ejercicio!
+                    <br><br>
+                    Puntuación: ${puntuacion} de ${totalPreguntas * 10} puntos
+                    <br>
+                    Porcentaje: ${porcentaje}%
+                </div>
+
+                <div class="botones-ejercicio">
+                    <button class="btn btn-primario" id="btn-reintentar">
+                        Reintentar Ejercicio
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('btn-reintentar').addEventListener('click', reiniciarEjercicio);
+        }
+
+        function cambiarUnidad(index) {
+            unidadActual = index;
+            indiceEjercicio = 0;
+            tipoEjercicioActual = 'multipleChoice';
+            respuestasUsuario = [];
+            puntuacion = 0;
+
+            document.querySelectorAll('.btn-unidad').forEach((btn, idx) => {
+                btn.classList.toggle('activo', idx === index);
+            });
+
+            document.querySelectorAll('.contenido-unidad').forEach((div, idx) => {
+                div.classList.toggle('activo', idx === index);
+            });
+
+            renderizarUnidades();
+            renderizarEjercicio();
+        }
+
+        function cambiarTipoEjercicio(tipo) {
+            tipoEjercicioActual = tipo;
+            indiceEjercicio = 0;
+            respuestasUsuario = [];
+            puntuacion = 0;
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('activo');
+            });
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.getAttribute('data-tipo') === tipo) {
+                    btn.classList.add('activo');
+                }
+            });
+
+            renderizarEjercicio();
+        }
+
+        function reiniciarEjercicio() {
+            indiceEjercicio = 0;
+            respuestasUsuario = [];
+            puntuacion = 0;
+            renderizarEjercicio();
+        }
+    </script>
+</body>
+</html>
